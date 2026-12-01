@@ -141,6 +141,9 @@ window.GUIDE = (() => {
           </ul>` },
       ],
       sources: ['buildAccount', 'subaccounts', 'apiKeys', 'restrictedKeys', 'secondaryToken', 'orgs', 'sso', 'usageRecords'],
+      guides: [
+        { t: 'Onboarding and Managing Users in Twilio Organizations with SSO', u: 'https://docs.google.com/document/d/1bjHC77_jx2KYmU0LJO13dJfc_x3ddUz9tq_MkI2HoEg/edit?usp=sharing', d: 'Step-by-step SSO user setup', k: 'Guide' },
+      ],
     },
 
     {
@@ -156,7 +159,7 @@ window.GUIDE = (() => {
             <li><b>Don't add numbers to go faster</b>; carriers filter it. Upgrade the sender type instead.</li>
           </ul>` },
       ],
-      sources: ['chooseSender', 'senderStrategy', 'intlSms', 'a2p10dlc', 'directStd', 'block10dlc', 'mmsRates', 'atScale', 'msgServices', 'alphaInMs', 'caSms', 'usShortCode', 'caShortCode', 'waTechProvider', 'waLimits', 'rcs'],
+      sources: ['chooseSender', 'senderStrategy', 'intlSms', 'a2p10dlc', 'directStd', 'atScale', 'msgServices', 'alphaInMs', 'caSms', 'usShortCode', 'caShortCode', 'waTechProvider', 'waLimits', 'rcs'],
     },
 
     {
@@ -239,7 +242,7 @@ window.GUIDE = (() => {
         <ul>
           <li>Register a Brand + Campaign. Unregistered = <b>blocked and billed</b> (${a('err30034', '30034')}).</li>
           <li>Brand types: Sole Proprietor, Low-Volume, Standard. Speed depends on type and Trust Score.</li>
-        </ul>`, src: ['campaignBP', 'a2p10dlc', 'directStd', 'block10dlc'] },
+        </ul>`, src: ['campaignBP', 'a2p10dlc', 'directStd'] },
     { id: 'tollFree', icon: '⚡', name: 'Toll-free', regions: ['us', 'ca'],
       reg: 'Verification', time: '≤ 3 business days', mps: '3 MPS, can raise',
       voice: true, mms: true, twoWay: true,

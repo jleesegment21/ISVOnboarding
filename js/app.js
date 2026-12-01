@@ -103,7 +103,8 @@
           <div class="rp-section-label">${s.label}</div>
           <div class="rp-body">${s.html}</div>
         </div>`).join('')}
-      <div id="rp-sources">${sourcesBlock(srcIds, ch.sources === 'ALL' ? ` · all ${srcIds.length} sources` : '')}</div>`;
+      <div id="rp-sources">${sourcesBlock(srcIds, ch.sources === 'ALL' ? ` · all ${srcIds.length} sources` : '')}</div>
+      ${ch.guides ? `<div class="rp-section-label">📘 Guides</div>${linkList(ch.guides)}` : ''}`;
     if (ch.id === 'senders') renderSenderDetail();
     if (ch.id === 'compliance') renderStepDetail();
     if (ch.id === 'errors') renderErrorDetail();
@@ -114,8 +115,11 @@
   }
 
   function sourceList(ids) {
-    return `<ul class="sources">${ids.map(id => {
-      const s = SOURCES[id];
+    return linkList(ids.map(id => SOURCES[id]));
+  }
+
+  function linkList(items) {
+    return `<ul class="sources">${items.map(s => {
       return `<li><a href="${s.u}" ${ext} class="${s.key ? 'key' : ''}"><span class="kind">${s.k}</span>${s.key ? '⭐ ' : ''}${s.t}<span class="d">${s.d}</span></a></li>`;
     }).join('')}</ul>`;
   }
