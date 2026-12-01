@@ -698,7 +698,9 @@
       return { primary: 'shortCode', alt: ['tollFree'], why: 'Built for volume. Apply early; use toll-free meanwhile.' };
     }
     if (where === 'ca') {
-      return { primary: 'tollFree', alt: ['caLong'], why: 'Long codes are filtered in Canada. Toll-free covers US + CA.' };
+      return twoWay === 'yes'
+        ? { primary: 'caLong', alt: ['tollFree'], why: 'Local and two-way. Register via A2P 10DLC.' }
+        : { primary: 'tollFree', alt: ['caLong'], why: 'Fastest approval. Toll-free covers US + CA.' };
     }
     return twoWay === 'yes'
       ? { primary: 'tenDlc', alt: ['tollFree'], why: 'Local and two-way. Register each customer.' }

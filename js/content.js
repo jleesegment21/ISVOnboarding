@@ -35,6 +35,7 @@ window.GUIDE = (() => {
     caShortCode:    { t: 'Canada short codes', u: `${T}/en-us/guidelines/ca/short-code`, d: 'CWTA approval process', k: 'Guidelines' },
     usShortCode:    { t: 'US short codes', u: `${T}/en-us/guidelines/us/short-code`, d: 'US short code process', k: 'Guidelines' },
     waTechProvider: { t: 'WhatsApp Tech Provider', u: `${T}/docs/whatsapp/isv/tech-provider-program`, d: 'WhatsApp for ISVs', k: 'Docs' },
+    waLimits:       { t: 'WhatsApp Business Rating and Scale Limit', u: 'https://www.facebook.com/business/help/896873687365001', d: 'Quality rating and messaging limits', k: 'Meta' },
     rcs:            { t: 'RCS onboarding', u: `${T}/docs/rcs/onboarding`, d: 'RCS registration', k: 'Docs' },
     err30034:       { t: 'Error 30034', u: `${T}/docs/api/errors/30034`, d: 'Unregistered 10DLC number', k: 'Docs' },
     err30032:       { t: 'Error 30032', u: `${T}/docs/api/errors/30032`, d: 'Unverified toll-free number', k: 'Docs' },
@@ -155,7 +156,7 @@ window.GUIDE = (() => {
             <li><b>Don't add numbers to go faster</b>; carriers filter it. Upgrade the sender type instead.</li>
           </ul>` },
       ],
-      sources: ['chooseSender', 'senderStrategy', 'intlSms', 'a2p10dlc', 'directStd', 'block10dlc', 'mmsRates', 'atScale', 'msgServices', 'alphaInMs', 'caSms', 'usShortCode', 'caShortCode', 'waTechProvider', 'rcs'],
+      sources: ['chooseSender', 'senderStrategy', 'intlSms', 'a2p10dlc', 'directStd', 'block10dlc', 'mmsRates', 'atScale', 'msgServices', 'alphaInMs', 'caSms', 'usShortCode', 'caShortCode', 'waTechProvider', 'waLimits', 'rcs'],
     },
 
     {
@@ -171,7 +172,7 @@ window.GUIDE = (() => {
           <table class="tbl">
             <tr><th>Covers</th><th>Region</th></tr>
             <tr><td>Toll-free verification</td><td>US + CA</td></tr>
-            <tr><td>10DLC Brand + Campaign</td><td>US</td></tr>
+            <tr><td>10DLC Brand + Campaign</td><td>US + CA</td></tr>
           </table>
           <p style="margin-top:8px;font-size:12.5px;color:var(--text-invert-muted)">Needs your approved Primary Customer Profile. See the Embeddable docs for what's available to you.</p>` },
         { label: 'Consent & opt-out', html: `
@@ -257,13 +258,12 @@ window.GUIDE = (() => {
           <li>Domestic only.</li>
         </ul>`, src: ['usShortCode', 'caShortCode', 'senderStrategy'] },
     { id: 'caLong', icon: '🍁', name: 'Canadian long code', regions: ['ca'],
-      reg: 'None', time: 'Instant', mps: 'Not published',
+      reg: 'A2P 10DLC', time: 'Days–2 weeks', mps: 'By Trust Score',
       voice: true, mms: true, twoWay: true,
-      detail: `<p><b>Best for:</b> low-volume conversations in Canada.</p>
+      detail: `<p><b>Best for:</b> local two-way conversations in Canada.</p>
         <ul>
-          <li>Business traffic is <b>heavily filtered</b>. Use toll-free or a short code.</li>
-          <li>Sending to the US? <span class="verify">confirm with Twilio</span></li>
-        </ul>`, src: ['caSms', 'atScale'] },
+          <li>Register via <b>A2P 10DLC</b>, same Brand + Campaign flow as the US.</li>
+        </ul>`, src: ['isvApi', 'a2p10dlc', 'caSms'] },
     { id: 'alpha', icon: '🔤', name: 'Alphanumeric ID', regions: ['intl'],
       reg: 'Some countries', time: 'Instant–16 days', mps: '10 MPS',
       voice: false, mms: false, twoWay: false,
@@ -286,13 +286,14 @@ window.GUIDE = (() => {
       detail: `<p><b>Best for:</b> markets where WhatsApp is the default.</p>
         <ul>
           <li>Join Meta's Tech Provider program once; customers then self-onboard in minutes.</li>
-        </ul>`, src: ['waTechProvider'] },
+        </ul>`, src: ['waTechProvider', 'waLimits'] },
     { id: 'rcs', icon: '✨', name: 'RCS', regions: ['us', 'intl'],
-      reg: 'Google + carriers', time: '4–6 weeks', mps: 'Not published',
+      reg: 'Google + carriers', time: '4–6 weeks', mps: '100 MPS default',
       voice: false, mms: true, twoWay: true,
       detail: `<p><b>Best for:</b> branded, rich messages.</p>
         <ul>
           <li>Falls back to SMS automatically.</li>
+          <li>Default 100 MPS.</li>
           <li>Limited countries. <span class="verify">confirm with Twilio</span></li>
         </ul>`, src: ['rcs'] },
   ];
@@ -352,14 +353,20 @@ window.GUIDE = (() => {
           { t: 'Apply for CWTA approval', s: '12–16 weeks.',
             d: 'Express consent and HELP/STOP are required.', docs: ['caShortCode'] },
         ]},
+        { title: '10DLC long code', guide: 'campaignBP', steps: [
+          { t: 'Brand + Campaign', s: 'Same flow as the US.',
+            d: `Register the customer's brand and a campaign per use case.<br>${CONSENT_OWNER}`, docs: ['isvApi', 'campaignBP', 'a2p10dlc'] },
+          { t: 'Add numbers → send', s: 'Numbers go in the linked Messaging Service.',
+            d: 'Add the Canadian long codes to the campaign\'s Messaging Service.', docs: ['msgServices', 'a2pNumberIssues'] },
+        ]},
       ],
       senders: { head: ['Sender', 'Registration', 'Business texts?'], rows: [
         ['Toll-free', 'Verification', '✅ Yes'],
         ['Short code', 'CWTA', '✅ Yes'],
-        ['Long code', 'None', '⚠️ Filtered'],
+        ['Long code', 'A2P 10DLC', '✅ Once registered'],
         ['Alphanumeric', 'n/a', '❌ No'],
       ]},
-      note: { kind: 'warn', html: '<b>No 10DLC in Canada</b>, but long codes are filtered. Review CASL consent rules with counsel.' },
+      note: { kind: 'warn', html: '<b>Canadian long codes use A2P 10DLC.</b> Review CASL consent rules with counsel.' },
     },
     intl: {
       label: '🌍 International',
@@ -424,9 +431,9 @@ window.GUIDE = (() => {
   const FAQ = [
     { q: 'One subaccount per customer?', a: "<p>Yes. It's Twilio's recommended ISV setup.</p>", go: 'architecture' },
     { q: 'Can we register customers under our brand?', a: '<p>No. Each customer registers with their own business details.</p>', go: 'compliance' },
-    { q: 'Which number type first?', a: '<p>US: toll-free for alerts, 10DLC for conversations. Canada: toll-free. Short code for high volume.</p>', go: 'senders' },
+    { q: 'Which number type first?', a: '<p>US: toll-free for alerts, 10DLC for conversations. Canada: same, with 10DLC long codes. Short code for high volume.</p>', go: 'senders' },
     { q: 'How long until we can send?', a: '<p>Toll-free ≤ 3 days · 10DLC days–2 weeks · Short code 8–16 weeks.</p>', go: 'senders' },
-    { q: 'Does Canada need 10DLC?', a: '<p>No, but long codes are filtered. Use toll-free.</p>', go: 'compliance' },
+    { q: 'Does Canada need 10DLC?', a: '<p>Yes, for long codes. Same Brand + Campaign flow as the US. Toll-free and short codes register separately.</p>', go: 'compliance' },
     { q: 'Does the Embeddable cover Canada and international?', a: '<p>Canada: yes, for toll-free verification. For other regions, check the Embeddable docs.</p>', go: 'compliance' },
     { q: 'What if a customer sends spam?', a: "<p>Only their subaccount is affected, if isolated. Otherwise your whole account is at risk.</p>", go: 'fraud' },
     { q: 'Geo permissions by API?', a: '<p>Voice: yes. SMS: Console only.</p>', go: 'fraud' },

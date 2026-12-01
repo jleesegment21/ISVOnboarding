@@ -50,5 +50,4 @@ Facts were verified against Twilio docs on **2026-10-30**, and all 71 links retu
 
 Items tagged **confirm with Twilio** are either not covered by public docs or described differently on different Twilio pages:
 
-- Whether Canadian long codes sending to US recipients need 10DLC registration.
 - The RCS country list.
